@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "IOS_GUIDE.md"
 
 jobs:
   build-ipa:
