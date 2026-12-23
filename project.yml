@@ -15,6 +15,7 @@ targets:
         buildPhase: resources
     settings:
       base:
+        PRODUCT_NAME: ProTankiClient
         PRODUCT_BUNDLE_IDENTIFIER: com.protanki.customclient
         INFOPLIST_FILE: ProTankiClient/Info.plist
         SWIFT_VERSION: "5.0"
