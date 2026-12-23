@@ -1,0 +1,63 @@
+name: Build ProTanki iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify bundled iOS JS resources
+        run: |
+          test -f Resources/ios_pre_hooks.js
+          test -f Resources/mobile_controls_only.js
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator (compile check)
+        run: |
+          xcodebuild \
+            -project ProTankiClient.xcodeproj \
+            -scheme ProTankiClient \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -derivedDataPath build-sim \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project ProTankiClient.xcodeproj \
+            -scheme ProTankiClient \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ProTankiClient.app Payload/
+          zip -r ProTankiClient-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: protanki-pack-ios-unsigned-ipa
+          path: ProTankiClient-unsigned.ipa
+          if-no-files-found: error

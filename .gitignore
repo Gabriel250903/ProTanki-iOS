@@ -1,0 +1,7 @@
+ProTankiClient.xcodeproj/
+build/
+build-sim/
+Payload/
+*.ipa
+scripts/
+Resources/protanki_pack_ios.js

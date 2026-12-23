@@ -1,0 +1,24 @@
+name: ProTankiClient
+options:
+  bundleIdPrefix: com.protanki
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  ProTankiClient:
+    type: application
+    platform: iOS
+    sources:
+      - path: ProTankiClient
+      - path: Resources/ios_pre_hooks.js
+        buildPhase: resources
+      - path: Resources/mobile_controls_only.js
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.protanki.customclient
+        INFOPLIST_FILE: ProTankiClient/Info.plist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
